@@ -16,11 +16,12 @@ snake_evolutif/
 │   ├── network.py          # Politique : perceptron multicouche (MLP)
 │   ├── agents.py           # Agents : génétique, aléatoire, heuristique
 │   ├── evolution.py        # Algorithme génétique (sélection, croisement, mutation, élitisme)
-│   └── evaluate.py         # Protocole d'évaluation (métriques multi-épisodes)
+│   ├── evaluate.py         # Protocole d'évaluation (métriques multi-épisodes)
+│   └── render_pygame.py    # Rendu graphique (fenêtre animée) pour la démo
 ├── experiments/
 │   ├── train.py            # Entraînement + évaluation comparative + robustesse
 │   ├── make_figures.py     # Génération des figures du rapport
-│   └── play.py             # Démonstration en mode texte du meilleur agent
+│   └── play.py             # Démonstration du meilleur agent (fenêtre graphique ou texte)
 ├── results/                # Génome, historique, résultats JSON, log d'entraînement
 ├── figures/                # Graphiques générés
 ├── report/                 # Rapport LaTeX (rapport.tex + rapport.pdf)
@@ -43,9 +44,21 @@ python experiments/train.py
 # 2. Générer les figures à partir des résultats
 python experiments/make_figures.py
 
-# 3. (Optionnel) Voir le meilleur agent jouer en mode texte
-python experiments/play.py
+# 3. (Optionnel) Voir le meilleur agent jouer
+python experiments/play.py                 # fenêtre graphique (par défaut)
+python experiments/play.py 900011          # graine donnant un bon score
+python experiments/play.py 900011 --text   # repli en mode texte (terminal)
+python experiments/play.py --fps 8         # ralentir l'animation
 ```
+
+### Démonstration graphique (soutenance)
+
+Par défaut, `play.py` ouvre une **fenêtre Pygame** animée : grille colorée,
+serpent en dégradé, nourriture, obstacles et panneau d'informations en direct
+(score, pas, longueur, obstacles). Touches **Échap** ou **Q** pour quitter.
+Si Pygame n'est pas disponible, l'affichage bascule automatiquement en mode
+texte. Pour une démo sans risque, choisissez à l'avance une graine au bon
+rendu (ex. `900011`).
 
 ## Résumé de l'environnement
 
